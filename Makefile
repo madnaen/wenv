@@ -1,7 +1,7 @@
 WANGC  ?= wangc
 PREFIX ?= $(HOME)/.local/bin
 
-.PHONY: all build install clean
+.PHONY: all build install test clean
 
 all: build
 
@@ -14,3 +14,6 @@ install: build
 
 clean:
 	rm -f wenv
+
+test: build
+	@sh tests/smoke.sh
